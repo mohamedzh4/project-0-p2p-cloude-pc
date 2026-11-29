@@ -6,6 +6,7 @@ import type { HostKitOs } from "../api";
 import { Brand } from "../components/Brand";
 import { SegmentBar } from "../components/SegmentBar";
 import { SkyCanvas } from "../components/SkyCanvas";
+import { SmookCursor } from "../components/SmookCursor";
 import { routeHref } from "../router";
 
 interface LandingProps {
@@ -95,6 +96,7 @@ export function Landing({ signedIn, onDownload }: LandingProps) {
 
       <section className="hero" aria-labelledby="hero-title">
         <SkyCanvas />
+        <SmookCursor />
         <h1 id="hero-title" className="hero-title">
           Let your low‑spec PC access a high‑performance virtual desktop.
         </h1>

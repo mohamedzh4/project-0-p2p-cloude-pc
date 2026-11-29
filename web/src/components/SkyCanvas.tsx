@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 
+import { smookFlows } from "./smookCursorEngine";
+
 /**
  * Slow, blurred clouds of light drifting across the sky. Drawn small and
  * blurred by CSS, so it costs little. The pointer leans the clouds (deeper
@@ -119,6 +121,44 @@ export function SkyCanvas() {
         ctx.fillStyle = light;
         ctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
       }
+
+      bendWithInk();
+    };
+
+    // If the ink cursor is mounted on the same section, push the sky's pixels
+    // the way the water moves (a finger smearing the screen); they spring back.
+    let bent: ImageData | null = null;
+    const bendWithInk = () => {
+      const flow = canvas.parentElement ? smookFlows.get(canvas.parentElement) : undefined;
+      if (!flow || !flow.active) return;
+      const { width: w, height: h } = canvas;
+      const source = ctx.getImageData(0, 0, w, h);
+      if (!bent || bent.width !== w || bent.height !== h) bent = ctx.createImageData(w, h);
+      const src = source.data;
+      const out = bent.data;
+      const toCellX = flow.w / w;
+      const toCellY = flow.h / h;
+      const toPxX = w / flow.w;
+      const toPxY = h / flow.h;
+      for (let y = 0; y < h; y++) {
+        const row = Math.min(flow.h - 1, Math.floor(y * toCellY)) * flow.w;
+        for (let x = 0; x < w; x++) {
+          const cell = row + Math.min(flow.w - 1, Math.floor(x * toCellX));
+          let sx = Math.round(x - flow.ox[cell] * toPxX);
+          let sy = Math.round(y - flow.oy[cell] * toPxY);
+          if (sx < 0) sx = 0;
+          else if (sx >= w) sx = w - 1;
+          if (sy < 0) sy = 0;
+          else if (sy >= h) sy = h - 1;
+          const o = (y * w + x) * 4;
+          const k = (sy * w + sx) * 4;
+          out[o] = src[k];
+          out[o + 1] = src[k + 1];
+          out[o + 2] = src[k + 2];
+          out[o + 3] = src[k + 3];
+        }
+      }
+      ctx.putImageData(bent, 0, 0);
     };
 
     const tick = (now: number) => {
