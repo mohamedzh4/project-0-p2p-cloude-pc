@@ -19,14 +19,14 @@ export function AuthPage(props: AuthPageProps) {
   return (
     <div className="auth">
       <aside className="auth-art">
-        <img src="/img/hero-create.webp" alt="" width={1024} height={572} />
+        <img src="/img/hero-create-crop.webp" alt="" width={776} height={528} />
         <div className="auth-art-copy">
           <p className="auth-quote">A render farm, a game rig, a quiet place to code. Borrowed for the evening.</p>
         </div>
       </aside>
       <main className="auth-main">
         <div className="auth-top">
-          <Brand />
+          <Brand back />
         </div>
         <AuthForm {...props} />
         <p className="auth-foot">Your sign-in lasts until you close this tab.</p>

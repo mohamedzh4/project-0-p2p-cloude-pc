@@ -6,6 +6,7 @@ import type { HostKitOs } from "../api";
 import { Brand } from "../components/Brand";
 import { SegmentBar } from "../components/SegmentBar";
 import { SkyCanvas } from "../components/SkyCanvas";
+import { SmookCursor } from "../components/SmookCursor";
 import { routeHref } from "../router";
 
 interface LandingProps {
@@ -95,6 +96,7 @@ export function Landing({ signedIn, onDownload }: LandingProps) {
 
       <section className="hero" aria-labelledby="hero-title">
         <SkyCanvas />
+        <SmookCursor />
         <h1 id="hero-title" className="hero-title">
           Let your low‑spec PC access a high‑performance virtual desktop.
         </h1>
@@ -156,10 +158,10 @@ export function Landing({ signedIn, onDownload }: LandingProps) {
           <article className="tier tier-pro" data-tier="pro">
             <img
               className="tier-art"
-              src="/img/hero-create.webp"
+              src="/img/hero-create-crop.webp"
               alt="A 3D scene of a steam train and a beetle bursting out of a laptop running Blender"
-              width={1024}
-              height={572}
+              width={776}
+              height={528}
               loading="lazy"
             />
             <div className="tier-body">
