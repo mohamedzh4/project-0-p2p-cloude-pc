@@ -23,7 +23,7 @@ export function AppShell({ route, user, onSignOut, children }: AppShellProps) {
   return (
     <div className="shell">
       <header className="topbar">
-        <Brand />
+        <Brand back />
         <nav className="navbox" aria-label="Dashboard">
           <span className="navbox-links navbox-links-keep">
             {TABS.map((tab) => (
