@@ -156,10 +156,10 @@ export function Landing({ signedIn, onDownload }: LandingProps) {
           <article className="tier tier-pro" data-tier="pro">
             <img
               className="tier-art"
-              src="/img/hero-create.webp"
+              src="/img/hero-create-crop.webp"
               alt="A 3D scene of a steam train and a beetle bursting out of a laptop running Blender"
-              width={1024}
-              height={572}
+              width={776}
+              height={528}
               loading="lazy"
             />
             <div className="tier-body">

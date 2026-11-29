@@ -614,7 +614,7 @@ code {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin-top: -40px;
+  margin-top: -12px;
   position: relative;
 }
 
@@ -628,12 +628,21 @@ code {
 }
 
 .tier-art {
+  /* The whole picture at its own proportions (no cropping); its dark
+     backdrop drops into the card and every edge fades out. */
   width: 100%;
-  aspect-ratio: 16 / 8;
-  object-fit: cover;
-  object-position: 30% 45%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
-  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  height: auto;
+  aspect-ratio: 776 / 528;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 90%, transparent);
+  mask-composite: intersect;
 }
 
 .ticks {
@@ -2226,19 +2235,20 @@ body {
   overflow-x: clip;
 }
 
+/* Painted just above the page colour and under everything else, so it
+   lights the background only: cards, text, buttons and images cover it. */
 .cursor-light {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: -1;
   pointer-events: none;
   opacity: 0;
   transition: opacity 400ms ease;
   background: radial-gradient(
-    520px circle at var(--light-x, 50%) var(--light-y, 30%),
-    rgba(var(--cloud-3), 0.09),
+    560px circle at var(--light-x, 50%) var(--light-y, 30%),
+    rgba(var(--cloud-3), 0.08),
     transparent 70%
   );
-  mix-blend-mode: screen;
 }
 
 .cursor-light[data-on="true"] {
@@ -2247,20 +2257,81 @@ body {
 
 :root[data-theme="day"] .cursor-light {
   background: radial-gradient(
-    520px circle at var(--light-x, 50%) var(--light-y, 30%),
-    rgb(52 80 192 / 0.08),
+    560px circle at var(--light-x, 50%) var(--light-y, 30%),
+    rgb(52 80 192 / 0.09),
     transparent 70%
   );
-  mix-blend-mode: multiply;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="night"]) .cursor-light {
     background: radial-gradient(
-      520px circle at var(--light-x, 50%) var(--light-y, 30%),
-      rgb(52 80 192 / 0.08),
+      560px circle at var(--light-x, 50%) var(--light-y, 30%),
+      rgb(52 80 192 / 0.09),
       transparent 70%
     );
-    mix-blend-mode: multiply;
+  }
+}
+
+/* ---------- Back to home (login and sign-up) ---------- */
+
+/* A thin white chevron in front of the logo; the whole mark goes home. */
+.back-home {
+  color: #ffffff;
+  gap: 12px;
+}
+
+.back-chevron {
+  flex: none;
+  opacity: 0.85;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.back-home:hover .back-chevron {
+  opacity: 1;
+  transform: translateX(-4px);
+}
+
+:root[data-theme="day"] .back-home {
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="night"]) .back-home {
+    color: var(--text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-home:hover .back-chevron {
+    transform: none;
+  }
+}
+
+/* Login art: the cropped 3D scene shown whole (never cut), centred in the
+   panel, its edges dissolving into the panel's night colour. */
+.auth-art img {
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: 776 / 528;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+
+@media (max-width: 820px) {
+  .auth-art {
+    min-height: 0;
+    aspect-ratio: 776 / 528;
   }
 }
