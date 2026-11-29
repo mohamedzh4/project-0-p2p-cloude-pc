@@ -483,13 +483,23 @@ code {
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(48px, 7vw, 128px);
-  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+/* Heading on the left, lede and actions on the right: the full width is used. */
+.intro-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px clamp(40px, 6vw, 120px);
+  align-items: end;
+}
+
+.intro-copy h2 {
+  grid-row: span 2;
 }
 
 .intro-lede {
-  margin-top: 28px;
+  margin-top: 0;
   color: var(--muted);
   font-size: 1.15rem;
   max-width: 46ch;
@@ -499,13 +509,21 @@ code {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 44px;
+  margin-top: 8px;
 }
 
 .intro-figure {
-  margin: 0;
-  -webkit-mask-image: radial-gradient(80% 75% at 50% 50%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(80% 75% at 50% 50%, #000 62%, transparent 100%);
+  /* 80% of the window, centred on it whatever the page width. */
+  width: 80vw;
+  max-width: none;
+  margin: 0 0 0 calc(50% - 40vw);
+  /* The photo's near-black backdrop drops out: only parts brighter than
+     the page show, and the edges dissolve. */
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
 
 .intro-figure img {
@@ -1670,6 +1688,15 @@ tbody tr:last-child td {
     overflow-x: auto;
   }
 
+  .intro-copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro-figure {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
   .tiers,
   .intro,
   .band-lend,
@@ -2189,5 +2216,51 @@ textarea {
 
   .navbox-links-keep a {
     padding: 7px 9px;
+  }
+}
+
+/* ---------- Cursor light (every page) ---------- */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.cursor-light {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  background: radial-gradient(
+    520px circle at var(--light-x, 50%) var(--light-y, 30%),
+    rgba(var(--cloud-3), 0.09),
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
+
+.cursor-light[data-on="true"] {
+  opacity: 1;
+}
+
+:root[data-theme="day"] .cursor-light {
+  background: radial-gradient(
+    520px circle at var(--light-x, 50%) var(--light-y, 30%),
+    rgb(52 80 192 / 0.08),
+    transparent 70%
+  );
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="night"]) .cursor-light {
+    background: radial-gradient(
+      520px circle at var(--light-x, 50%) var(--light-y, 30%),
+      rgb(52 80 192 / 0.08),
+      transparent 70%
+    );
+    mix-blend-mode: multiply;
   }
 }
